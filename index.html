@@ -1,0 +1,400 @@
+<!-- BunkMate — Attendance & Holiday Simulator -->
+<!-- BunkMate: Attendance & Holiday Simulator -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BunkMate</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+
+    <a
+      href="https://www.linkedin.com/in/raghuvansh-gupta-329263397/"
+      class="linkedin-link"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="LinkedIn profile"
+    >
+      <img
+        src="assets/linkedln-logo.png"
+        alt="LinkedIn"
+        class="linkedin-logo"
+      >
+    </a>
+
+    <!-- clicking center logo resets everything -->
+    <button
+      class="brand-center"
+      id="btn-reset-app"
+      type="button"
+      aria-label="Reset BunkMate"
+      title="Reset BunkMate"
+    >
+      <img
+        src="assets/bunkmate-logo.jpeg"
+        alt="BunkMate"
+        class="brand-logo"
+      >
+    </button>
+
+    <a
+      href="https://www.youtube.com/@whatthecodee/videos"
+      class="wtc-link"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="What The Code YouTube channel"
+    >
+      <img
+        src="assets/wtc-logo.jpeg"
+        alt="What The Code"
+        class="wtc-logo"
+      >
+    </a>
+
+  </div>
+</header>
+
+<main class="main-wrap">
+  <div class="container">
+
+    <section class="hero-block">
+      <div>
+        <span class="simulator-pill">Attendance Simulator</span>
+      </div>
+      <h1 class="main-heading">Plan your time off.</h1>
+      <p class="sub-heading">See how your next holiday affects your college attendance.</p>
+    </section>
+
+    <div class="grid-12">
+
+      <div class="col-left">
+
+        <!-- day vs period mode -->
+        <section class="panel">
+          <div class="panel-top">
+            <h2 class="panel-title">Attendance Type</h2>
+            <span class="panel-note">Select unit</span>
+          </div>
+
+          <div class="mode-grid" id="attendance-type-group">
+            <button class="mode-card" data-type="day" type="button">
+              <div class="mode-card-top">
+                <span class="mode-icon-box" aria-hidden="true">D</span>
+                <span class="mode-dot"></span>
+              </div>
+              <span class="mode-title">Day-wise</span>
+              <span class="mode-caption">1 working day = 1 unit</span>
+            </button>
+
+            <button class="mode-card" data-type="period" type="button">
+              <div class="mode-card-top">
+                <span class="mode-icon-box" aria-hidden="true">P</span>
+                <span class="mode-dot"></span>
+              </div>
+              <span class="mode-title">Period-wise</span>
+              <span class="mode-caption">1 lecture = 1 unit</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- baseline attendance inputs -->
+        <section class="panel">
+          <div class="panel-top">
+            <h2 class="panel-title">Current Attendance Baseline</h2>
+            <span class="panel-note" id="baseline-mode-subtitle"></span>
+          </div>
+
+          <div class="two-inputs">
+            <label class="input-field">
+              <span class="input-label" id="conducted-label">Conducted Days</span>
+              <input
+                class="field-control"
+                id="input-conducted"
+                type="number"
+                min="1"
+                placeholder="Enter conducted units"
+              >
+            </label>
+
+            <label class="input-field">
+              <span class="input-label" id="attended-label">Attended Days</span>
+              <input
+                class="field-control"
+                id="input-attended"
+                type="number"
+                min="0"
+                placeholder="Enter attended units"
+              >
+            </label>
+          </div>
+
+          <!-- shown only in period-wise mode -->
+          <div class="period-extra is-hidden" id="periods-setting-wrap">
+            <div class="two-inputs align-bottom">
+              <label class="input-field">
+                <span class="input-label">Periods per Day</span>
+                <input
+                  class="field-control"
+                  id="input-periods-per-day"
+                  type="number"
+                  min="1"
+                  max="14"
+                  placeholder="Enter periods"
+                >
+              </label>
+
+              <div class="total-periods-box">
+                <span class="total-periods-label">Total Periods Conducted</span>
+                <div class="total-periods-row">
+                  <span class="total-periods-num" id="display-total-periods"></span>
+                  <span class="total-periods-hint" id="display-total-calc-hint"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="override-card">
+              <div class="override-header">
+                <label class="override-title" for="input-period-attended-override">
+                  <span>Attended Periods (Editable Override)</span>
+                </label>
+                <button
+                  class="reset-btn"
+                  id="btn-sync-periods"
+                  type="button"
+                  title="Reset to Attended Days × Periods per day"
+                >
+                  Reset
+                </button>
+              </div>
+
+              <input
+                class="field-control override-control"
+                id="input-period-attended-override"
+                type="number"
+                min="0"
+                placeholder="Enter attended periods"
+              >
+              <p class="override-help">
+                Edit this value to account for individual bunked lecture periods.
+              </p>
+            </div>
+          </div>
+
+          <div class="baseline-bar">
+            <div class="baseline-left">
+              <span class="info-circle" aria-hidden="true">i</span>
+              <span class="baseline-text">
+                Previously Bunked:
+                <strong class="bunked-highlight" id="display-bunked-calc"></strong>
+              </span>
+            </div>
+            <span class="baseline-pct" id="display-baseline-pct"></span>
+          </div>
+
+          <span class="validation-error is-hidden" id="input-error-msg">
+            Attended units cannot exceed conducted units.
+          </span>
+        </section>
+
+      </div>
+
+      <!-- holiday planner + saturday toggle bar -->
+      <div class="col-right">
+        <section class="panel">
+          <div class="cal-top">
+            <div>
+              <h2 class="panel-title">Holiday Planner</h2>
+              <p class="panel-sub" id="cal-helper-text">
+                Select start and end dates to check how holidays affect your attendance.
+              </p>
+            </div>
+
+            <div class="cal-nav">
+              <button
+                class="cal-nav-btn"
+                id="cal-prev"
+                type="button"
+                aria-label="Previous month"
+              >‹</button>
+
+              <span class="cal-month-title" id="cal-month-label"></span>
+
+              <button
+                class="cal-nav-btn"
+                id="cal-next"
+                type="button"
+                aria-label="Next month"
+              >›</button>
+            </div>
+          </div>
+
+          <!-- toggle bar for saturday off / saturday working -->
+          <div class="sat-switch-row">
+            <div class="sat-switch-text">
+              <span class="sat-switch-title" id="sat-mode-label">Saturday Off</span>
+              <span class="sat-switch-desc" id="sat-mode-desc">
+                Saturdays are treated as holidays and not counted as missed working days
+              </span>
+            </div>
+
+            <button
+              class="switch-pill"
+              id="toggle-saturday"
+              type="button"
+              role="switch"
+              aria-checked="false"
+              aria-labelledby="sat-mode-label"
+            >
+              <span class="switch-knob" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="cal-weekdays">
+            <span class="weekday-cell">Mon</span>
+            <span class="weekday-cell">Tue</span>
+            <span class="weekday-cell">Wed</span>
+            <span class="weekday-cell">Thu</span>
+            <span class="weekday-cell">Fri</span>
+            <span class="weekday-cell is-weekend" id="weekday-sat">Sat</span>
+            <span class="weekday-cell is-weekend">Sun</span>
+          </div>
+
+          <!-- calendar dates rendered by script.js -->
+          <div class="cal-days" id="cal-grid"></div>
+
+          <div class="cal-bottom-bar">
+            <div class="cal-summary-group">
+              <span class="cal-pin" aria-hidden="true">◆</span>
+              <span class="cal-summary-label" id="cal-summary"></span>
+            </div>
+            <button class="cal-clear-btn" id="cal-clear" type="button">
+              Clear
+            </button>
+          </div>
+        </section>
+      </div>
+
+    </div>
+
+    <!-- prediction summary -->
+    <section class="panel prediction-panel">
+      <div class="prediction-top">
+        <div>
+          <h2 class="panel-title">Attendance Prediction</h2>
+          <p class="panel-sub">Projected standing after your planned holiday.</p>
+        </div>
+
+        <span class="badge-pill" id="status-badge">
+          <span class="badge-symbol" aria-hidden="true"></span>
+          <span id="status-badge-text"></span>
+        </span>
+      </div>
+
+      <div class="summary-cards">
+        <div class="summary-box">
+          <div class="summary-box-col">
+            <span class="summary-box-title">Current Attendance</span>
+            <span class="summary-box-frac" id="current-fraction"></span>
+          </div>
+          <span class="summary-box-pct" id="current-percent"></span>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-box-col">
+            <span class="summary-box-title">Predicted Attendance</span>
+            <span class="summary-box-frac" id="predicted-fraction"></span>
+          </div>
+          <span class="summary-box-pct" id="predicted-percent"></span>
+        </div>
+      </div>
+
+      <div class="breakdown-strip">
+        <div class="breakdown-item">
+          <span class="breakdown-label" id="metric-label-conducted">Conducted</span>
+          <span class="breakdown-value" id="metric-conducted"></span>
+        </div>
+
+        <div class="breakdown-item">
+          <span class="breakdown-label" id="metric-label-bunked">Bunked</span>
+          <span class="breakdown-value val-bunked" id="metric-bunked"></span>
+        </div>
+
+        <div class="breakdown-item">
+          <span class="breakdown-label" id="metric-label-attended">Attended</span>
+          <span class="breakdown-value val-attended" id="metric-attended"></span>
+        </div>
+
+        <div class="breakdown-item">
+          <span class="breakdown-label" id="metric-label-missed">Future Missed</span>
+          <span class="breakdown-value val-missed" id="metric-missed"></span>
+        </div>
+      </div>
+
+      <div class="target-progress">
+        <div class="target-progress-top">
+          <span class="target-label">Predicted vs. 75% Target</span>
+          <span class="target-value" id="progress-label"></span>
+        </div>
+
+        <div class="bar-track">
+          <div class="bar-fill" id="progress-bar"></div>
+          <div class="bar-marker" title="75% Target"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+      <span>--BunkMate--</span>
+      <p>A little smarter about your attendance..!!</p>
+    </div>
+
+    <nav class="social-links" aria-label="Social media links">
+
+      <a href="https://www.linkedin.com/in/raghuvansh-gupta-329263397/"
+         target="_blank" rel="noopener noreferrer">
+        LinkedIn
+      </a>
+
+      <a href="https://www.instagram.com/core.raghuvansh/"
+         target="_blank" rel="noopener noreferrer">
+        Instagram
+      </a>
+
+      <a href="https://youtube.com/@whatthecodee"
+         target="_blank" rel="noopener noreferrer">
+        YouTube
+      </a>
+
+      <a href="https://github.com/raghuvanshh"
+         target="_blank" rel="noopener noreferrer">
+        GitHub
+      </a>
+
+      <a href="mailto:raghuvanshporwal@gmail.com">
+        Email
+      </a>
+
+    </nav>
+
+    <div class="footer-bottom">
+      <span>hope u liked the proj ;)</span>
+      <span>built by ₹aghuvanshh</span>
+    </div>
+
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
