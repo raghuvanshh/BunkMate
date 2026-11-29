@@ -4,7 +4,7 @@ A simple, interactive college attendance and holiday simulator built with vanill
 
 **Live Demo:** [https://raghuvanshh.github.io/BunkMate/](https://raghuvanshh.github.io/BunkMate/)
 
-![BunkMate Screenshot](assets/screenshot.png)
+![BunkMate Screenshot](assets/Screenshot.png)
 
 ---
 
