@@ -1,3 +1,4 @@
+// script.js: attendance calculation engine, Saturday toggle, and holiday date logic
 // BunkMate — Attendance & Holiday Engine
 // BunkMate Attendance & Holiday Calculation Engine
 // keep everything inside a local function so nothing spills onto window
